@@ -1,0 +1,313 @@
+/* --- Global & Colors --- */
+:root {
+    --primary-red: #d32f2f;
+    --deep-purple: #4a148c;
+    --hot-pink: #ff4081;
+    --gold: #ffd700;
+    --cream: #fffdd0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #2a0845, #6441a5, #d32f2f, #ff4081);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23ff4081"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 10 10, auto;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Typography --- */
+.cursive-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    line-height: 1.2;
+}
+h1.cursive-title { font-size: 3.5rem; }
+h2.cursive-title { font-size: 2.5rem; }
+.subtitle { font-size: 0.9rem; opacity: 0.8; margin-bottom: 20px; font-style: italic; }
+
+/* --- Music Player --- */
+.music-player {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+#musicBtn {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid var(--gold);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+#musicBtn:hover { background: var(--gold); color: var(--primary-red); }
+
+/* --- Envelope Animation --- */
+.envelope-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    padding: 20px;
+}
+.envelope-container {
+    cursor: pointer;
+    transition: transform 0.5s;
+}
+.envelope-container:hover { transform: scale(1.05); }
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: var(--primary-red);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0; 
+    height: 0; 
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 120px solid #b71c1c;
+    transform-origin: top;
+    transition: transform 0.6s 0.2s;
+    z-index: 5;
+}
+.envelope-pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0; 
+    height: 0; 
+    border-left: 150px solid var(--primary-red);
+    border-right: 150px solid var(--primary-red);
+    border-bottom: 110px solid #e53935;
+    border-radius: 0 0 10px 10px;
+    z-index: 4;
+}
+.letter-preview {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    right: 15px;
+    height: 180px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    transition: transform 0.6s ease-in-out;
+}
+.envelope-container.open .envelope-flap { transform: rotateX(180deg); z-index: 0; }
+.envelope-container.open .letter-preview { transform: translateY(-150px); z-index: 3; }
+.click-hint {
+    text-align: center;
+    margin-top: 30px;
+    color: white;
+    animation: bounce 2s infinite;
+}
+
+/* --- Main Content --- */
+.hidden-content {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+.show-content {
+    display: block;
+    opacity: 1;
+}
+
+/* --- Sections & Glassmorphism --- */
+.section {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+.glass-container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transform: translateY(30px);
+    opacity: 0;
+    transition: all 0.8s ease-out;
+    margin: 20px auto;
+}
+.glass-container.visible { opacity: 1; transform: translateY(0); }
+.text-center { text-align: center; }
+
+/* --- Typing Letter --- */
+.paper-texture {
+    background: var(--cream);
+    color: #4a0000;
+}
+.letter-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    min-height: 100px;
+    text-align: left;
+}
+.letter-text::after { content: '|'; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* --- 3D Flip Cards --- */
+.gallery-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.flip-card {
+    background-color: transparent;
+    width: 200px;
+    height: 250px;
+    perspective: 1000px;
+}
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.flip-card-front { background-color: white; padding: 10px; }
+.flip-card-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+.flip-card-back {
+    background: linear-gradient(135deg, var(--deep-purple), var(--hot-pink));
+    color: white;
+    transform: rotateY(180deg);
+    padding: 20px;
+}
+
+/* --- Buttons --- */
+.buttons { margin-top: 30px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; min-height: 60px; position: relative; }
+button {
+    border: none;
+    padding: 12px 35px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.btn-yes { background: var(--gold); color: #d32f2f; z-index: 2; }
+.btn-yes:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--gold); }
+
+/* --- FIX: Button is now visible by default --- */
+.btn-no { background: white; color: #333; z-index: 1000; }
+
+/* --- Postcard & Photo Frame --- */
+.postcard { background: var(--cream); color: #333; display: flex; flex-wrap: wrap; }
+.postcard-content { padding: 20px; flex: 2; text-align: left; }
+.stamp-area { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding-top: 20px;}
+
+.photo-frame {
+    background-color: white;
+    padding: 10px 10px 25px 10px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transform: rotate(3deg);
+    transition: transform 0.3s ease;
+}
+.photo-frame:hover { transform: rotate(0deg) scale(1.05); z-index: 10; }
+.frame-image { max-width: 150px; height: auto; display: block; border: 1px solid #eee; }
+
+/* --- Ticket --- */
+.ticket {
+    background: var(--gold); color: var(--primary-red);
+    display: flex; border-radius: 10px; overflow: hidden; margin-top: 20px;
+    flex-wrap: wrap; 
+}
+.ticket-left { padding: 20px; border-right: 2px dashed var(--primary-red); flex: 2; text-align: left;}
+.ticket-right { background: #fff176; flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px;}
+.barcode { writing-mode: vertical-rl; font-family: monospace; letter-spacing: 5px; font-weight: bold;}
+.cute-gif { max-width: 100%; border-radius: 15px; }
+
+/* --- Final Big Love Message --- */
+.big-love {
+    font-family: 'Dancing Script', cursive; 
+    font-weight: 700;
+    font-size: 5rem;
+    color: var(--gold);
+    text-align: center;
+    width: 100%;
+    margin: 20px 0;
+    line-height: 1.1;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* --- Mouse Trail Particle --- */
+.particle {
+    position: fixed; 
+    pointer-events: none;
+    animation: fadeOut 1s linear forwards;
+    z-index: 9999;
+}
+@keyframes fadeOut {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-50px) scale(0); opacity: 0; }
+}
+.hidden { display: none; }
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+@media (max-width: 768px) {
+    h1.cursive-title { font-size: 2.5rem; }
+    h2.cursive-title { font-size: 1.8rem; }
+    .envelope { width: 260px; height: 170px; }
+    .envelope-flap { border-left-width: 130px; border-right-width: 130px; border-top-width: 110px; }
+    .envelope-pocket { border-left-width: 130px; border-right-width: 130px; border-bottom-width: 100px; }
+    .glass-container { padding: 20px; width: 95%; }
+    .postcard { flex-direction: column-reverse; }
+    .stamp-area { width: 100%; justify-content: center; padding-right: 0; margin-bottom: 20px;}
+    .ticket { flex-direction: column; }
+    .ticket-left { border-right: none; border-bottom: 2px dashed var(--primary-red); }
+    .barcode { writing-mode: horizontal-tb; letter-spacing: 2px; }
+    .big-love { font-size: 3.5rem; }
+}

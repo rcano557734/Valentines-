@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="heart-container"></div>
+    
+    <div class="music-player">
+        <button id="musicBtn" onclick="toggleMusic()">
+            <i class="fas fa-music"></i> Play Song
+        </button>
+        <audio id="bgMusic" loop>
+            <source src="Closer You and I.mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+    <section class="section envelope-wrapper" id="envelope-section">
+        <div class="envelope-container" onclick="openEnvelope()">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-pocket"></div>
+                <div class="letter-preview">
+                    <h1 class="cursive-title">For You ❤️</h1>
+                </div>
+            </div>
+            <p class="click-hint">Click the envelope to open</p>
+        </div>
+    </section>
+
+    <div id="main-content" class="hidden-content">
+        
+        <section class="section message-section">
+            <div class="glass-container paper-texture scroll-reveal">
+                <h2 class="cursive-title">My Dearest,</h2>
+                <p class="letter-text" id="typewriter-text"></p>
+                </div>
+        </section>
+
+        <section class="section gallery-section">
+             <div class="glass-container text-center scroll-reveal">
+                 <h2 class="cursive-title mb-30">Our Memories</h2>
+                 <p class="subtitle">Hover over the photos to see a secret...</p>
+                 
+                 <div class="gallery-grid">
+                     
+                     <div class="flip-card">
+                         <div class="flip-card-inner">
+                             <div class="flip-card-front">
+                                 <img src="pic1.jpg" alt="Us">
+                             </div>
+                             <div class="flip-card-back">
+                                 <p>"Our First Photoshoot"</p>
+                                 <i class="fas fa-heart"></i>
+                             </div>
+                         </div>
+                     </div>
+
+                     <div class="flip-card">
+                         <div class="flip-card-inner">
+                             <div class="flip-card-front">
+                                 <img src="pic2.jpg" alt="Us">
+                             </div>
+                             <div class="flip-card-back">
+                                 <p>"Your smile here is everything."</p>
+                                 <i class="fas fa-star"></i>
+                             </div>
+                         </div>
+                     </div>
+
+                     <div class="flip-card">
+                         <div class="flip-card-inner">
+                             <div class="flip-card-front">
+                                 <img src="pic3.jpg" alt="Us">
+                             </div>
+                             <div class="flip-card-back">
+                                 <p>"I never want to forget this."</p>
+                                 <i class="fas fa-camera"></i>
+                             </div>
+                         </div>
+                     </div>
+
+                 </div>
+                 <p class="cursive-title small-title mt-30">I think it's time to add more...</p>
+             </div>
+        </section>
+
+        <section class="section question-section">
+            <div class="glass-container text-center scroll-reveal" id="question-box">
+                <img src="gif.gif" alt="Cute Bear" class="cute-gif">
+                
+                <h1 class="cursive-title main-question">Will you be my Valentine?</h1>
+                
+                <div class="buttons">
+                    <button class="btn-yes" id="yesBtn" onclick="acceptLove()">Yes!</button>
+                    <button class="btn-no" id="noBtn" onmouseover="moveNoButton()">No</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="post-yes-content" class="hidden">
+            
+            <section class="section postcard-section">
+                <div class="postcard glass-container scroll-reveal">
+                    <div class="postcard-content">
+                        <h2 class="cursive-title">Yay! ❤️</h2>
+                        <p>I knew you'd say yes! I've planned a special date for us.
+                            I hope that this date will be one of the many unforgettable moments we'll share together.
+                        </p>
+                        <p class="signature">- Always yours</p>
+                    </div>
+                    <div class="stamp-area">
+                        <div class="photo-frame">
+                            <img src="cat.jpg" alt="Us" class="frame-image">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section ticket-section">
+                <div class="glass-container text-center scroll-reveal">
+                    <h2 class="cursive-title mb-30">Your Ticket</h2>
+                    <div class="ticket">
+                        <div class="ticket-left">
+                            <h3 class="cursive-title">Valentine's Date</h3>
+                            <p>Crocodile Park
+                                Pastil Date
+                                Island Hopping &
+                                Sunset Viewing
+                            </p>
+                            <p class="ticket-date">FEB 14, 2026</p>
+                        </div>
+                        <div class="ticket-right">
+                            <div class="barcode">LOVELOVELOVE</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section final-section">
+                <div class="glass-container text-center no-glass scroll-reveal">
+                    <h1 class="big-love">I LOVE YOU</h1>
+                    <img src="kiss.gif" alt="Happy Cat" class="cute-gif">
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
